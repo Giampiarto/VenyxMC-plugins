@@ -1,0 +1,25 @@
+# Database MariaDB dedicato. URL, utente e password solo da ambiente.
+# VENYX_FRIENDS_URL, VENYX_FRIENDS_USER, VENYX_FRIENDS_PASSWORD
+language: auto
+permission: venyx.friends
+servers: survival, bw-lobby, kitpvp, smp
+max-friends: 100
+request-hours: 48
+cooldown-ms: 1200
+prefix: '<aqua>Amici</aqua> <dark_gray>›</dark_gray> '
+it-help: '/amici list | requests | add/accept/deny/remove/block/unblock/join Nome | privacy requests/status/join/notify'
+en-help: '/friends list | requests | add/accept/deny/remove/block/unblock/join Name | privacy requests/status/join/notify'
+it-error: 'Operazione non disponibile. '
+en-error: 'Action unavailable. '
+it-ok: 'Fatto. '
+en-ok: 'Done. '
+it-new: 'Richiesta da '
+en-new: 'Request from '
+it-online: 'Amico connesso: '
+en-online: 'Friend online: '
+it-list: 'Elenco: '
+en-list: 'List: '
+it-hidden: 'offline o nascosto'
+en-hidden: 'offline or hidden'
+it-slow: 'Attendi prima di riprovare.'
+en-slow: 'Please wait before retrying.'

@@ -1,0 +1,13 @@
+# Personalizzare per backend. Disabilitare XP nelle lobby se desiderato.
+permission: venyx.levels
+max-level: 100
+base: 100
+growth: 20
+xp: {kill: 20, win: 75, active: 3}
+multiplier: 1.0
+bonus: 1.5
+# Minimo intervallo per stessa vittima in secondi
+victim-delay: 600
+rewards: {5: flame, 10: hat, 50: companion, 100: victory}
+it: {profile: 'Livello ', reward: '<gold>Nuovo livello! ', error: 'Non disponibile'}
+en: {profile: 'Level ', reward: '<gold>Level up! ', error: 'Unavailable'}

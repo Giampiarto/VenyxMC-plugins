@@ -1,0 +1,5 @@
+name: VenyxParty
+main: mc.venyx.bridge.Bridge
+version: 1.0.0
+api-version: '1.21'
+softdepend: [BedWars1058]

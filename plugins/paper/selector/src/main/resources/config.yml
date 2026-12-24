@@ -1,0 +1,94 @@
+# VenyxServerSelector 1.1 • /modalita reload
+# MiniMessage: <#55C8F6>testo oppure <gradient:#59CEFF:#FFDA78:#FF825F>testo</gradient>
+language: auto
+permission: venyx.selector
+
+# Da 2 a 6 righe. Gli slot partono da 0 in alto a sinistra.
+#  0  1  2  3  4  5  6  7  8
+#  9 10 11 12 13 14 15 16 17
+# 18 19 20 21 22 23 24 25 26
+# 27 28 29 30 31 32 33 34 35
+# 36 37 38 39 40 41 42 43 44
+rows: 5
+favorites: {slot: 40, icon: NETHER_STAR}
+# Le modalità e la stella hanno precedenza sulle decorazioni.
+# Per rimuovere tutte le decorazioni usare decorations: []
+decorations:
+  - {icon: CYAN_STAINED_GLASS_PANE, slots: [0, 9, 36]}
+  - {icon: LIGHT_BLUE_STAINED_GLASS_PANE, slots: [1, 2, 27, 37, 38]}
+  - {icon: WHITE_STAINED_GLASS_PANE, slots: [3, 39]}
+  - {icon: YELLOW_STAINED_GLASS_PANE, slots: [5, 6, 35, 41, 42]}
+  - {icon: ORANGE_STAINED_GLASS_PANE, slots: [7, 17, 43]}
+  - {icon: RED_STAINED_GLASS_PANE, slots: [8, 44]}
+  - {icon: COMPASS, slots: [4], title: '<bold><gradient:#56CCFF:#FFDC7B:#FF805E>Venyx MC</gradient></bold>', lore: ['<gray>play • explore • compete']}
+
+# Ogni chiave è il nome del server registrato su Velocity.
+# Opzioni: enabled, slot, icon, title, title-en, lore, lore-en, glow, maintenance.
+# {status} inserisce il conteggio o lo stato. {badges} mostra preferito e ultima visita.
+# {action} cambia durante la modifica dei preferiti. Usare [] per una descrizione vuota.
+# Se manca {status} nella lore viene aggiunto in fondo.
+modes:
+  survival:
+    slot: 20
+    icon: GRASS_BLOCK
+    title: '<bold><gradient:#51C8FF:#A4EDFF>Survival</gradient></bold>'
+    lore: ['<#B8CFE2>Costruisci la tua base.', '', '{status}', '{badges}', '', '{action}']
+    lore-en: ['<#B8CFE2>Build your base.', '', '{status}', '{badges}', '', '{action}']
+  smp:
+    slot: 21
+    icon: DIAMOND_PICKAXE
+    title: '<bold><gradient:#73D6FA:#FFF1AD>SMP</gradient></bold>'
+    lore: ['<#B8CFE2>Fai squadra e prepara il raid.', '', '{status}', '{badges}', '', '{action}']
+    lore-en: ['<#B8CFE2>Team up and raid.', '', '{status}', '{badges}', '', '{action}']
+  bw-lobby:
+    slot: 22
+    icon: RED_BED
+    glow: true
+    title: '<bold><gradient:#FFF2A3:#FFB969>BedWars</gradient></bold>'
+    lore: ['<#B8CFE2>Difendi il letto della squadra.', '', '{status}', '{badges}', '', '{action}']
+    lore-en: ['<#B8CFE2>Defend your team’s bed.', '', '{status}', '{badges}', '', '{action}']
+  kitpvp:
+    slot: 23
+    icon: IRON_SWORD
+    title: '<bold><gradient:#FFCD72:#FF8960>KitPvP</gradient></bold>'
+    lore: ['<#B8CFE2>Scegli il kit e scendi in arena.', '', '{status}', '{badges}', '', '{action}']
+    lore-en: ['<#B8CFE2>Pick a kit and enter the arena.', '', '{status}', '{badges}', '', '{action}']
+  casino:
+    slot: 24
+    icon: GOLD_INGOT
+    title: '<bold><gradient:#FFA575:#FF7066>Casinò</gradient></bold>'
+    title-en: '<bold><gradient:#FFA575:#FF7066>Casino</gradient></bold>'
+  # Esempio: togli i # solo quando il server è registrato anche sul proxy.
+  # arcade:
+  #   slot: 31
+  #   icon: SLIME_BALL
+  #   title: '<gradient:#52D4FF:#FFDB77><bold>Arcade</bold></gradient>'
+  #   maintenance: true
+  #   online: '<aqua>Online <white>{online}'
+
+it:
+  title: '<bold><gradient:#40B6E9:#FFCF60:#F47154>Venyx MC</gradient></bold> <dark_gray>• Modalità'
+  online: '<gradient:#57CEFF:#BCEDFF>Online</gradient> <bold><#FFDB78>{online}'
+  maintenance: '<#FFD77C>In manutenzione'
+  offline: '<#FF836B>Offline'
+  unknown: '<#B8CFE2>Online …'
+  favorite: '<#FFDB78>★ Preferito'
+  previous: '<#7DDBFF>↩ Ultima modalità'
+  edit: '<bold><gradient:#61D0FF:#FFDA72>Gestisci preferiti</gradient></bold>'
+  play: '<bold><gradient:#FFDB78:#FF8261>Torna alle modalità</gradient></bold>'
+  hint: '<#FFB378>▸ <white>Entra'
+  toggle: '<#FFDB78>★ <white>Cambia preferenza'
+  error: '<#FF8261>Controlla stato, permessi e leader del party.'
+en:
+  title: '<bold><gradient:#40B6E9:#FFCF60:#F47154>Venyx MC</gradient></bold> <dark_gray>• Servers'
+  online: '<gradient:#57CEFF:#BCEDFF>Online</gradient> <bold><#FFDB78>{online}'
+  maintenance: '<#FFD77C>Maintenance'
+  offline: '<#FF836B>Offline'
+  unknown: '<#B8CFE2>Online …'
+  favorite: '<#FFDB78>★ Favorite'
+  previous: '<#7DDBFF>↩ Last server'
+  edit: '<bold><gradient:#61D0FF:#FFDA72>Edit favorites</gradient></bold>'
+  play: '<bold><gradient:#FFDB78:#FF8261>Back to servers</gradient></bold>'
+  hint: '<#FFB378>▸ <white>Join'
+  toggle: '<#FFDB78>★ <white>Toggle favorite'
+  error: '<#FF8261>Check status, permissions and party leader.'

@@ -1,0 +1,53 @@
+def names=['levels-paper': 'VenyxLevels-Paper', 'levels-velocity': 'VenyxLevels-Velocity', 'achievements-paper': 'VenyxAchievements-Paper', 'achievements-velocity': 'VenyxAchievements-Velocity', 'cosmetics': 'VenyxCosmetics', 'npc': 'VenyxNPC', 'tutorial': 'VenyxTutorial','friends':'VenyxFriends','party-velocity':'VenyxParty-Velocity','party-paper':'VenyxParty-Paper','selector':'VenyxServerSelector']
+subprojects {
+ if(!names.containsKey(name)) return
+ apply plugin: 'java'
+ version=name=='cosmetics'?'1.2.0':(name in ['npc','selector','party-velocity'])?'1.1.0':'1.0.0'
+ java.toolchain.languageVersion=JavaLanguageVersion.of(21)
+ repositories { mavenCentral() }
+ def proxy=name.endsWith('-velocity') || name in ['friends','party-velocity']
+ dependencies {
+   compileOnly rootProject.files(proxy?'libs/velocity.jar':'libs/paper.jar')
+   compileOnly 'net.kyori:adventure-text-minimessage:4.20.0'
+   if(proxy){
+     compileOnly 'com.google.inject:guice:6.0.0'
+     compileOnly 'org.slf4j:slf4j-api:2.0.17'
+     implementation 'org.yaml:snakeyaml:2.4'
+   } else compileOnly rootProject.fileTree(dir:'libs',include:'bungeecord-chat-1.20*.jar')
+   if(name in ['levels-paper','levels-velocity','achievements-paper','achievements-velocity','cosmetics','tutorial']) {
+     sourceSets.main.java.srcDir rootProject.file('shared/storage')
+     sourceSets.main.resources.srcDir rootProject.file('shared/migrations')
+   }
+   if(name in ['levels-paper','achievements-paper','cosmetics','tutorial','npc']){
+     compileOnly rootProject.fileTree(dir:'libs',include:['PlaceholderAPI*.jar','Citizens*.jar','bw.jar'])
+     sourceSets.main.java.srcDir rootProject.file('shared/game')
+   }
+   if(name in ['friends','levels-paper','levels-velocity','achievements-paper','achievements-velocity','cosmetics','tutorial']){
+     implementation('org.mariadb.jdbc:mariadb-java-client:3.5.6'){transitive=false}
+     implementation('com.zaxxer:HikariCP:6.3.0'){transitive=false}
+     testRuntimeOnly 'com.h2database:h2:2.3.232'
+     testRuntimeOnly 'org.slf4j:slf4j-api:2.0.17'
+   }
+   if(name=='party-paper') compileOnly rootProject.files('libs/bw.jar')
+   if(name=='selector') compileOnly project(':plugins:hybrid:party-paper')
+   testImplementation 'org.junit.jupiter:junit-jupiter:5.13.4'
+   testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.13.4'
+ }
+ if(proxy) sourceSets.main.java.srcDir rootProject.file('shared/proxy')
+ if(name.startsWith('party')) sourceSets.main.java.srcDir rootProject.file('shared/party')
+ tasks.withType(JavaCompile).configureEach { options.encoding='UTF-8'; options.compilerArgs+=['-proc:none'] }
+ test { useJUnitPlatform() }
+ jar {
+   archiveFileName=names[project.name]+'.jar'
+   duplicatesStrategy=DuplicatesStrategy.EXCLUDE
+   from { configurations.runtimeClasspath.collect {zipTree(it)} }
+   exclude 'META-INF/*.SF','META-INF/*.RSA','META-INF/*.DSA','**/module-info.class'
+   manifest.attributes('Implementation-Version':project.version,'Multi-Release':'true')
+   preserveFileTimestamps=false
+   reproducibleFileOrder=true
+ }
+}
+project(':plugins:hybrid:achievements-paper'){dependencies {compileOnly project(':plugins:hybrid:levels-paper')}}
+project(':plugins:paper:npc'){dependencies {compileOnly project(':plugins:hybrid:party-paper')}}
+project(':plugins:paper:npc'){dependencies {compileOnly rootProject.files('libs/pe.jar')}}
+

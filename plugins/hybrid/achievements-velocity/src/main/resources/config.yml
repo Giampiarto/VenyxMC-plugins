@@ -1,0 +1,9 @@
+# Consultazione sul proxy. Stesso schema del relativo modulo Paper.
+permission: venyx.achievements
+language: auto
+prefix: '<aqua>Achievements <gray>› <white>'
+it-result: 'Profilo • '
+en-result: 'Profile • '
+it-error: 'Non disponibile'
+en-error: 'Unavailable'
+

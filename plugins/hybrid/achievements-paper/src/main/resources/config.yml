@@ -1,0 +1,10 @@
+# mode identifica il backend, ad esempio survival, kitpvp, bw. '*' vale ovunque.
+mode: unset
+permission: venyx.achievements
+goals:
+  hunter: {event: kill, target: 10, mode: '*', icon: IRON_SWORD, it: Cacciatore, en: Hunter, reward: kill}
+  champion: {event: win, target: 5, mode: bw, icon: RED_BED, it: Campione, en: Champion, reward: victory}
+  explorer: {event: level, target: 10, mode: '*', icon: EXPERIENCE_BOTTLE, it: Esploratore, en: Explorer, reward: join}
+  artisan: {event: craft, target: 25, mode: survival, icon: CRAFTING_TABLE, it: Artigiano, en: Artisan, reward: gadget}
+it: {title: '<dark_aqua>Traguardi', done: '<gold>Traguardo sbloccato • ', error: 'Non disponibile'}
+en: {title: '<dark_aqua>Achievements', done: '<gold>Achievement unlocked • ', error: 'Unavailable'}

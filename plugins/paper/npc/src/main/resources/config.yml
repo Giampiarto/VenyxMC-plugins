@@ -1,0 +1,17 @@
+# citizens mantiene gli NPC attuali. venyx usa PacketEvents senza Citizens.
+engine: citizens
+permission: venyx.npc
+handle-clicks: false
+height: 2.65
+# MiniMessage. Per personalizzare un singolo NPC aggiungere format alla sua riga.
+format: '<gradient:#95ff65:#00e6ff>{online} online</gradient>'
+unknown: '<gray>…'
+offline: '<red>Offline'
+routes:
+  '0': {server: survival, title: '<green><bold>Survival', skin: Steve, x: 0, y: 64, z: 0, yaw: 0}
+  '1': {server: casino, title: '<light_purple><bold>Casino', skin: Steve, x: 0, y: 64, z: 0, yaw: 0}
+  '2': {server: smp, title: '<aqua><bold>SMP', skin: Steve, x: 0, y: 64, z: 0, yaw: 0}
+  '3': {server: bw-lobby, title: '<red><bold>BedWars', skin: Steve, x: 0, y: 64, z: 0, yaw: 0}
+  '4': {server: kitpvp, title: '<gold><bold>KitPvP', skin: Steve, x: 0, y: 64, z: 0, yaw: 0}
+it: {error: 'Non disponibile'}
+en: {error: 'Unavailable'}

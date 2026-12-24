@@ -1,0 +1,5 @@
+rootProject.name='Venyx-Plugin-Suite'
+include 'plugins:velocity:friends'
+include 'plugins:hybrid:party-velocity','plugins:hybrid:party-paper'
+include 'plugins:paper:selector'
+include 'plugins:hybrid:levels-paper','plugins:hybrid:levels-velocity','plugins:hybrid:achievements-paper','plugins:hybrid:achievements-velocity','plugins:paper:cosmetics','plugins:paper:npc','plugins:paper:tutorial'

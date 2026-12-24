@@ -1,0 +1,13 @@
+# Impostare mode diverso su ogni backend. Gli step si eseguono in ordine.
+mode: lobby
+permission: venyx.tutorial
+auto-start: true
+reward: flame
+steps:
+  welcome: {type: sneak, it: 'Benvenuto! Accovacciati per iniziare', en: 'Welcome! Sneak to begin'}
+  move: {type: walk, it: 'Cammina per cinque blocchi', en: 'Walk five blocks'}
+  interact: {type: interact, it: 'Interagisci con un blocco', en: 'Interact with a block'}
+# Esempio Citizens sotto steps, solo in lobby:
+#  guide: {type: npc, id: 0, it: 'Clicca Survival', en: 'Click Survival'}
+it: {error: 'Tutorial non disponibile', done: '<green>Tutorial completato!', skip: 'Tutorial saltato', saved: 'Modifica salvata per il prossimo avvio', help: '/tutorial start | skip | repeat'}
+en: {error: 'Tutorial unavailable', done: '<green>Tutorial completed!', skip: 'Tutorial skipped', saved: 'Saved for next restart', help: '/tutorial start | skip | repeat'}

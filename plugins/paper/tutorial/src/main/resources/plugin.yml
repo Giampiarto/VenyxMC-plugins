@@ -1,0 +1,9 @@
+name: VenyxTutorial
+main: mc.venyx.tutorial.Main
+version: 1.0.0
+api-version: '1.21'
+softdepend: [Citizens]
+depend: []
+commands:
+  tutorial:
+    description: Venyx Tutorial

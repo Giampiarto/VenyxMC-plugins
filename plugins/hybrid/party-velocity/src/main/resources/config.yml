@@ -1,0 +1,24 @@
+# Chiave condivisa via VENYX_PARTY_KEY. I comandi proxy funzionano anche senza bridge.
+language: auto
+permission: venyx.party
+servers: survival, bw-lobby, kitpvp, smp
+default-size: 4
+# Taglie aggiuntive per permesso venyx.party.size.N
+sizes: '8,16'
+invite-seconds: 60
+cooldown-ms: 750
+prefix: '<light_purple>Party</light_purple> <gray>›</gray> '
+it-help: '/party create | invite/accept/kick/promote Nome | chat testo | go modalità | leave | disband | list'
+en-help: '/party create | invite/accept/kick/promote Name | chat text | go server | leave | disband | list'
+it-error: 'Operazione non disponibile. Controlla ruolo, posti, invito e permessi.'
+en-error: 'Unavailable. Check role, capacity, invite and permissions.'
+it-invite: 'Invito ricevuto. Usa /party accept '
+en-invite: 'Invitation received. Use /party accept '
+it-list: 'Leader e membri: '
+en-list: 'Leader and members: '
+it-left: 'Non fai più parte del gruppo.'
+en-left: 'You left the party.'
+it-chat: ''
+en-chat: ''
+it-partial: 'Trasferimenti falliti: '
+en-partial: 'Failed connections: '

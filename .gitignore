@@ -1,0 +1,11 @@
+.gradle/
+**/build/
+libs/
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+*.env
+.env*
+*.log
+*.db
+.idea/
+*.pem

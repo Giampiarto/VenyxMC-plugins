@@ -1,0 +1,31 @@
+# Attivare gli effetti solo nelle modalità adatte. In BedWars blocco automatico.
+permission: venyx.cosmetics
+competitive: false
+disabled-worlds: []
+interval-ticks: 8
+max-displays: 24
+# Slot 0..35 eccetto 4. Eliminare una voce per disabilitarla sul backend.
+effects:
+  flame: {slot: 10, icon: BLAZE_POWDER, it: Scia di fuoco, en: Flame trail}
+  hat: {slot: 24, icon: GOLDEN_HELMET, it: Corona, en: Crown}
+  companion: {slot: 25, icon: AMETHYST_CLUSTER, it: Cristallo orbitante, en: Orbiting crystal}
+  gadget: {slot: 28, icon: FEATHER, it: Anello di stelle, en: Star ring}
+  join: {slot: 32, icon: NETHER_STAR, it: Entrata, en: Entrance}
+  kill: {slot: 33, icon: IRON_SWORD, it: Eliminazione, en: Kill}
+  victory: {slot: 34, icon: FIREWORK_ROCKET, it: Vittoria, en: Victory}
+  sakura: {slot: 11, icon: CHERRY_SAPLING, it: Petali di ciliegio, en: Cherry blossom}
+  frost: {slot: 12, icon: POWDER_SNOW_BUCKET, it: Passi di ghiaccio, en: Frost steps}
+  soul: {slot: 13, icon: SOUL_LANTERN, it: Fuoco azzurro, en: Soul fire}
+  emerald: {slot: 14, icon: EMERALD, it: Scia di smeraldi, en: Emerald trail}
+  spark: {slot: 15, icon: LIGHTNING_ROD, it: Scintille elettriche, en: Electric sparks}
+  rainbow: {slot: 16, icon: PRISMARINE_CRYSTALS, it: Arcobaleno, en: Rainbow}
+  halo: {slot: 19, icon: GOLD_NUGGET, it: Aureola dorata, en: Golden halo}
+  helix: {slot: 20, icon: ENDER_PEARL, it: Spirale astrale, en: Astral helix}
+  hearts: {slot: 21, icon: POPPY, it: Cuori gemelli, en: Twin hearts}
+  music: {slot: 22, icon: NOTE_BLOCK, it: Note danzanti, en: Dancing notes}
+  wings: {slot: 23, icon: ELYTRA, it: Ali di luce, en: Wings of light}
+  bloom: {slot: 29, icon: PINK_PETALS, it: Fiore di primavera, en: Spring bloom}
+  nova: {slot: 30, icon: FIRE_CHARGE, it: Supernova, en: Supernova}
+  pulse: {slot: 31, icon: ECHO_SHARD, it: Onda polare, en: Polar wave}
+it: {title: '<gradient:#59BCE9:#F3D16C:#E36B5D><bold>Venyx • Cosmetici</bold></gradient>', error: 'Non disponibile', clear: 'Disattiva tutto', active: 'Attivo • ', locked: 'Bloccato • ', classic: 'Collezione UltraCosmetics'}
+en: {title: '<gradient:#59BCE9:#F3D16C:#E36B5D><bold>Venyx • Cosmetics</bold></gradient>', error: 'Unavailable', clear: 'Turn off all', active: 'Active • ', locked: 'Locked • ', classic: 'UltraCosmetics collection'}

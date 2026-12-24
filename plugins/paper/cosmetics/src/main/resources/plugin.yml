@@ -1,0 +1,42 @@
+name: VenyxCosmetics
+main: mc.venyx.cosmetics.Main
+version: 1.2.0
+api-version: '1.21'
+softdepend: [UltraCosmetics, BedWars1058, PlaceholderAPI, VenyxLevels, VenyxAchievements]
+depend: []
+commands:
+  cosmetici:
+    description: Venyx Cosmetics
+    aliases: [cosmetics]
+permissions:
+  venyx.cosmetics.open:
+    description: Apri la collezione, senza sbloccare gli effetti
+    default: true
+  venyx.cosmetics.sakura:
+    default: true
+  venyx.cosmetics.frost:
+    default: true
+  venyx.cosmetics.soul:
+    default: true
+  venyx.cosmetics.emerald:
+    default: true
+  venyx.cosmetics.spark:
+    default: true
+  venyx.cosmetics.rainbow:
+    default: true
+  venyx.cosmetics.halo:
+    default: true
+  venyx.cosmetics.helix:
+    default: true
+  venyx.cosmetics.hearts:
+    default: true
+  venyx.cosmetics.music:
+    default: true
+  venyx.cosmetics.wings:
+    default: true
+  venyx.cosmetics.bloom:
+    default: true
+  venyx.cosmetics.nova:
+    default: true
+  venyx.cosmetics.pulse:
+    default: true
