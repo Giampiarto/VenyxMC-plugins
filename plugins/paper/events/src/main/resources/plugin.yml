@@ -1,0 +1,14 @@
+name: VenyxEvents
+version: 1.0.0
+main: mc.venyx.events.Main
+api-version: '1.21'
+softdepend: [PlaceholderAPI, Vault, Essentials, PlayerPoints, CrazyCrates, BedWars1058, VenyxLevels, VenyxAchievements, VenyxCosmetics]
+commands:
+  eventi:
+    aliases: [evento]
+    description: Venyx Events
+permissions:
+  venyx.events.use:
+    default: true
+  venyx.events.admin:
+    default: op

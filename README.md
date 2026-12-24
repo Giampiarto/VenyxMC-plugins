@@ -14,3 +14,6 @@ Eseguire ./gradlew build oppure gradlew.bat build. I JAR sono nei singoli moduli
 
 ## Configurazione
 Per FRIENDS, LEVELS, ACHIEVEMENTS, COSMETICS e TUTORIAL fornire VENYX_<MODULO>_URL, VENYX_<MODULO>_USER e VENYX_<MODULO>_PASSWORD tramite ambiente. Usare uno schema MariaDB per modulo. Per Party impostare VENYX_PARTY_KEY uguale su proxy e backend fidati. Tenere le credenziali fuori da Git.
+
+## Nuovi plugin Paper
+Leggi [installazione, comandi e prove](PRIORITA.md) per Events, Community, PvPQuests, Skills, Collections e Clans. Per compilare la suite completa aggiungi in libs anche Vault.jar e sqlite-test.jar. La rete usa una copia del JAR per ogni istanza interessata.

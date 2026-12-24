@@ -1,0 +1,10 @@
+# Stato condiviso solo fra istanze fidate sullo stesso host e utente Linux.
+network: true
+timezone: Europe/Rome
+# xp = esperienza vanilla. Alternative opzionali vault, points, crate.
+reward: {type: xp, amount: 15, crate: default}
+# Le soglie sono comuni a tutti i backend collegati
+day: {target: 750, activities: [mining, farming, fishing]}
+week: {target: 4000, activities: [combat, mining, woodcutting]}
+month: {target: 18000, activities: [mining, combat, farming, fishing, woodcutting]}
+event-bonus: 1

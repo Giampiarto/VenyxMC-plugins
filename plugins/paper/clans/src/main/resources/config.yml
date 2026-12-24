@@ -1,0 +1,9 @@
+# Stato condiviso solo fra istanze fidate sullo stesso host e utente Linux.
+network: true
+timezone: Europe/Rome
+# xp = esperienza vanilla. Alternative opzionali vault, points, crate.
+reward: {type: xp, amount: 15, crate: default}
+max-members: 20
+weekly-target: 1000
+# Solo su consenso reciproco. Non modifica il PvP del mondo.
+wars: false

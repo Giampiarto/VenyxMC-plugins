@@ -1,0 +1,14 @@
+name: VenyxCollections
+version: 1.0.0
+main: mc.venyx.collections.Main
+api-version: '1.21'
+softdepend: [PlaceholderAPI, Vault, Essentials, PlayerPoints, CrazyCrates, BedWars1058, VenyxLevels, VenyxAchievements, VenyxCosmetics, VenyxSkills]
+commands:
+  collezioni:
+    aliases: [collections]
+    description: Venyx Collections
+permissions:
+  venyx.collections.use:
+    default: true
+  venyx.collections.admin:
+    default: op

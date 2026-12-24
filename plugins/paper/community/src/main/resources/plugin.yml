@@ -1,0 +1,14 @@
+name: VenyxCommunity
+version: 1.0.0
+main: mc.venyx.community.Main
+api-version: '1.21'
+softdepend: [PlaceholderAPI, Vault, Essentials, PlayerPoints, CrazyCrates, BedWars1058, VenyxLevels, VenyxAchievements, VenyxCosmetics, VenyxEvents]
+commands:
+  comunita:
+    aliases: [obiettivi]
+    description: Venyx Community
+permissions:
+  venyx.community.use:
+    default: true
+  venyx.community.admin:
+    default: op

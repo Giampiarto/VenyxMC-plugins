@@ -1,0 +1,11 @@
+# Stato condiviso solo fra istanze fidate sullo stesso host e utente Linux.
+network: false
+timezone: Europe/Rome
+# xp = esperienza vanilla. Alternative opzionali vault, points, crate.
+reward: {type: xp, amount: 15, crate: default}
+# Secondi fra gare, durata e preavviso
+interval: 3600
+duration: 300
+countdown: 30
+rotation: [mining, fishing, farming, combat, gather]
+materials: [IRON_ORE, DEEPSLATE_IRON_ORE, WHEAT, COD, OAK_LOG]

@@ -1,0 +1,8 @@
+# Stato condiviso solo fra istanze fidate sullo stesso host e utente Linux.
+network: true
+timezone: Europe/Rome
+# xp = esperienza vanilla. Alternative opzionali vault, points, crate.
+reward: {type: xp, amount: 15, crate: default}
+# KitPvP è una modalità continua e conta solo le eliminazioni.
+day: {kill: 5, final: 2, win: 1, match: 3, bed: 2}
+week: {kill: 35, final: 12, win: 7, match: 20, bed: 10}

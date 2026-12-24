@@ -51,3 +51,49 @@ project(':plugins:hybrid:achievements-paper'){dependencies {compileOnly project(
 project(':plugins:paper:npc'){dependencies {compileOnly project(':plugins:hybrid:party-paper')}}
 project(':plugins:paper:npc'){dependencies {compileOnly rootProject.files('libs/pe.jar')}}
 
+
+def features=[events:'Events',community:'Community',pvpquests:'PvPQuests',skills:'Skills',collections:'Collections',clans:'Clans']
+features.each { id, title ->
+ project(':plugins:paper:'+id) {
+   apply plugin:'java'
+   version='1.0.0'
+   java.toolchain.languageVersion=JavaLanguageVersion.of(21)
+   repositories { mavenCentral() }
+   def generated=layout.buildDirectory.dir('generated/engine')
+   def engine=tasks.register('engine',Sync){
+     from rootProject.file('shared/engine')
+     into generated
+     filteringCharset='UTF-8'
+     filter { line -> line.replace('mc.venyx.engine','mc.venyx.'+id) }
+   }
+   sourceSets.main.java.srcDir(engine)
+   def engineTests=tasks.register('engineTests',Sync){
+     from rootProject.file('shared/engine-tests')
+     into layout.buildDirectory.dir('generated/engine-tests')
+     filteringCharset='UTF-8'
+     filter { line -> line.replace('mc.venyx.engine','mc.venyx.'+id) }
+   }
+   sourceSets.test.java.srcDir(engineTests)
+   dependencies {
+     compileOnly rootProject.files('libs/paper.jar','libs/bw.jar','libs/Vault.jar')
+     compileOnly rootProject.fileTree(dir:'libs',include:['PlaceholderAPI*.jar','bungeecord-chat-1.20*.jar'])
+     compileOnly 'net.kyori:adventure-text-minimessage:4.20.0'
+     compileOnly project(':plugins:hybrid:achievements-paper')
+     compileOnly project(':plugins:hybrid:levels-paper')
+     compileOnly project(':plugins:paper:cosmetics')
+     if(id=='community') compileOnly project(':plugins:paper:events')
+     if(id=='collections') compileOnly project(':plugins:paper:skills')
+     testImplementation 'org.junit.jupiter:junit-jupiter:5.13.4'
+     testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.13.4'
+     testRuntimeOnly rootProject.files('libs/sqlite-test.jar')
+     testRuntimeOnly 'org.slf4j:slf4j-api:2.0.17'
+   }
+   tasks.withType(JavaCompile).configureEach {options.encoding='UTF-8';options.compilerArgs+=['-proc:none']}
+   test {useJUnitPlatform()}
+   jar {
+     archiveFileName='Venyx'+title+'.jar'
+     preserveFileTimestamps=false
+     reproducibleFileOrder=true
+   }
+ }
+}

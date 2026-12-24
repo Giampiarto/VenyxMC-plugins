@@ -1,0 +1,48 @@
+# Stato condiviso solo fra istanze fidate sullo stesso host e utente Linux.
+network: true
+timezone: Europe/Rome
+# xp = esperienza vanilla. Alternative opzionali vault, points, crate.
+reward: {type: xp, amount: 15, crate: default}
+thresholds: [10, 50, 250, 1000]
+# Contano le azioni naturali, non il prelievo da inventari
+catalog:
+  STONE: {icon: STONE, secret: false}
+  DEEPSLATE: {icon: DEEPSLATE, secret: false}
+  CLAY: {icon: CLAY, secret: false}
+  OBSIDIAN: {icon: OBSIDIAN, secret: false}
+  BLACKSTONE: {icon: BLACKSTONE, secret: false}
+  NETHERRACK: {icon: NETHERRACK, secret: false}
+  END_STONE: {icon: END_STONE, secret: false}
+  COAL_ORE: {icon: COAL_ORE, secret: false}
+  IRON_ORE: {icon: IRON_ORE, secret: false}
+  COPPER_ORE: {icon: COPPER_ORE, secret: false}
+  GOLD_ORE: {icon: GOLD_ORE, secret: false}
+  REDSTONE_ORE: {icon: REDSTONE_ORE, secret: false}
+  LAPIS_ORE: {icon: LAPIS_ORE, secret: false}
+  DIAMOND_ORE: {icon: DIAMOND_ORE, secret: false}
+  EMERALD_ORE: {icon: EMERALD_ORE, secret: false}
+  DEEPSLATE_DIAMOND_ORE: {icon: DEEPSLATE_DIAMOND_ORE, secret: false}
+  NETHER_QUARTZ_ORE: {icon: NETHER_QUARTZ_ORE, secret: false}
+  ANCIENT_DEBRIS: {icon: ANCIENT_DEBRIS, secret: true}
+  OAK_LOG: {icon: OAK_LOG, secret: false}
+  BIRCH_LOG: {icon: BIRCH_LOG, secret: false}
+  SPRUCE_LOG: {icon: SPRUCE_LOG, secret: false}
+  DARK_OAK_LOG: {icon: DARK_OAK_LOG, secret: false}
+  ACACIA_LOG: {icon: ACACIA_LOG, secret: false}
+  JUNGLE_LOG: {icon: JUNGLE_LOG, secret: false}
+  CHERRY_LOG: {icon: CHERRY_LOG, secret: false}
+  WHEAT: {icon: WHEAT, secret: false}
+  CARROTS: {icon: CARROT, secret: false}
+  POTATOES: {icon: POTATO, secret: false}
+  BEETROOTS: {icon: BEETROOT, secret: false}
+  NETHER_WART: {icon: NETHER_WART, secret: false}
+  COD: {icon: COD, secret: false}
+  SALMON: {icon: SALMON, secret: false}
+  TROPICAL_FISH: {icon: TROPICAL_FISH, secret: true}
+  PUFFERFISH: {icon: PUFFERFISH, secret: false}
+  ZOMBIE: {icon: ROTTEN_FLESH, secret: false}
+  SKELETON: {icon: BONE, secret: false}
+  CREEPER: {icon: GUNPOWDER, secret: false}
+  SPIDER: {icon: STRING, secret: false}
+  ENDERMAN: {icon: ENDER_PEARL, secret: true}
+  BLAZE: {icon: BLAZE_ROD, secret: true}

@@ -1,0 +1,9 @@
+# Stato condiviso solo fra istanze fidate sullo stesso host e utente Linux.
+network: true
+timezone: Europe/Rome
+# xp = esperienza vanilla. Alternative opzionali vault, points, crate.
+reward: {type: xp, amount: 15, crate: default}
+xp-per-level: 250
+experience: 5
+mastery-percent: 20
+insight-xp: 2
