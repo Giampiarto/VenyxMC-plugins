@@ -1,6 +1,8 @@
 # Stato condiviso solo fra istanze fidate sullo stesso host e utente Linux.
 network: true
 timezone: Europe/Rome
+# Abilitare in BW Lobby per consultare i progressi senza guadagnare punti.
+bw-lobby: false
 # xp = esperienza vanilla. Alternative opzionali vault, points, crate.
 reward: {type: xp, amount: 15, crate: default}
 # Le soglie sono comuni a tutti i backend collegati

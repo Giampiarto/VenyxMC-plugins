@@ -14,7 +14,7 @@ public final class Main extends Activity {
         extra=Math.clamp(getConfig().getInt("insight-xp"),0,10);
     }
     public void awardExperience(Player p,String skill,int points){
-        if(!skills.contains(skill)||points<1||points>500||!valid(p))return;
+        if(lobby||!skills.contains(skill)||points<1||points>500||!valid(p))return;
         String u=uid(p);work(()->hit(new Hit(u,skill,"api",points)));
     }
     public int level(UUID u,String skill){return Integer.parseInt(values.getOrDefault(u+":"+skill,"0"));}
@@ -40,6 +40,7 @@ public final class Main extends Activity {
             if(a.length>0&&skills.contains(a[0])){
                 String k=a[0];
                 if(a.length==2&&Set.of("1","2").contains(a[1])){
+                    if(lobby){say(u,"Scegli il ramo in Survival o SMP.");return;}
                     if(db.get(u,k)/cost<3||db.get(u,k+".path")!=0){say(u,"Serve il livello 3 e un ramo libero.");return;}
                     db.set(u,k+".path",Long.parseLong(a[1]));say(u,"Specializzazione scelta • "+k);return;
                 }

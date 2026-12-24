@@ -39,3 +39,9 @@ Achievements riceve gli eventi dei premi tramite record, ma occorre configurare 
 
 ## Verifiche
 Test di persistenza, rollback, accesso simultaneo e periodi ripetuti per ciascun modulo. Avvio e arresto di prova su Paper 1.21.4 con BedWars1058, 1.21.11 con PlaceholderAPI e 26.3. Verificare con due client i menu, gli inviti e la chat fra server, l'assegnazione dei premi, le partite complete e i reset. Non sono inclusi dati reali.
+
+## BW Lobby • 1.1.0
+
+Installare tutti e sei i moduli anche in BW Lobby, con bw-lobby impostato a true nei sei config.yml. Sulle modalità di gioco mantenere false. Usare /progressi o /bwmenu, registrati da VenyxPvPQuests. Il collegamento in chat appare dopo l’ingresso. La GUI usa 54 slot, sei categorie e la freccia per tornare alla schermata principale. Il pulsante di chiusura è in fondo.
+
+In BW Lobby la scheda PvP legge le missioni BedWars. I traguardi non avanzano con le azioni locali. Le specializzazioni e il ritiro premi restano nelle modalità di gioco. Le funzioni sociali dei clan restano attive. Events consulta il database di Survival in sola lettura, con cartelle bw-lobby e survival affiancate e stesso account Linux. Le altre viste usano gli archivi di rete già esistenti. Il client di prova Java 1.21.4 ha aperto tutte le categorie e verificato le due pagine di Collections.

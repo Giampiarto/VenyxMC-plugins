@@ -1,5 +1,5 @@
 name: VenyxSkills
-version: 1.0.0
+version: 1.1.0
 main: mc.venyx.skills.Main
 api-version: '1.21'
 softdepend: [PlaceholderAPI, Vault, Essentials, PlayerPoints, CrazyCrates, BedWars1058, VenyxLevels, VenyxAchievements, VenyxCosmetics]

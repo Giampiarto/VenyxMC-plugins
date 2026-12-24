@@ -30,11 +30,22 @@ public abstract class Base extends JavaPlugin implements Listener {
     int prize;
     String provider,crate;
     String title;
+    boolean lobby;
+    String claimCommand;
     volatile boolean stopping;
     Object expansion;
     public void onEnable(){
         saveDefaultConfig();
-        title=getName().substring(5);
+        lobby=getConfig().getBoolean("bw-lobby");
+        title=switch(id){
+            case "community" -> "Comunità";
+            case "events" -> "Eventi";
+            case "skills" -> "Abilità";
+            case "pvpquests" -> "Missioni PvP";
+            case "collections" -> "Collezioni";
+            default -> "Clan";
+        };
+        claimCommand=getDescription().getCommands().keySet().iterator().next();
         zone=ZoneId.of(getConfig().getString("timezone","Europe/Rome"));
         prize=Math.clamp(getConfig().getInt("reward.amount",15),0,10000);
         provider=getConfig().getString("reward.type","xp");
@@ -121,6 +132,7 @@ public abstract class Base extends JavaPlugin implements Listener {
         }
     }
     void claim(String u)throws Exception{
+        if(lobby){say(u,"Ritira i premi nella modalità di gioco con /"+claimCommand+" premi.");return;}
         var r=db.rows("SELECT id,amount FROM prizes WHERE owner=? AND state=0 ORDER BY id LIMIT 1",u);
         if(r.isEmpty()){say(u,"Nessun premio in attesa.");return;}
         String ticket=r.getFirst()[0];int amount=Integer.parseInt(r.getFirst()[1]);
@@ -147,17 +159,50 @@ public abstract class Base extends JavaPlugin implements Listener {
     }
     record Card(Material icon,String label,String detail,String action){}
 
+    static Component bar(long n,long total){
+        double ratio=total<=0?0:Math.min(1.0,(double)n/total);
+        int filled=(int)(ratio*16);
+        return Component.text("▰".repeat(filled),net.kyori.adventure.text.format.TextColor.color(0x61D6FA))
+            .append(Component.text("▰".repeat(16-filled),net.kyori.adventure.text.format.TextColor.color(0x464E60)))
+            .append(Component.text(" "+(int)(ratio*100)+"%",net.kyori.adventure.text.format.TextColor.color(0xF3D16C)));
+    }
     final class View implements InventoryHolder {
-        final Inventory inv=Bukkit.createInventory(this,54,brand("Venyx • "+title));
+        final Inventory inv;
         final Player viewer;
-        View(Player viewer){this.viewer=viewer;}
+        View(Player viewer){this(viewer,title);}
+        View(Player viewer,String caption){
+            this.viewer=viewer;
+            inv=Bukkit.createInventory(this,54,brand("Venyx • "+caption));
+            for(int i=0;i<54;i++)if(i<9||i>=45||i%9==0||i%9==8){
+                Material frame=switch(i){
+                    case 0,1,9,36,45,46 -> Material.LIGHT_BLUE_STAINED_GLASS_PANE;
+                    case 3,4,5,48,49,50 -> Material.YELLOW_STAINED_GLASS_PANE;
+                    case 7,8,17,44,52,53 -> Material.ORANGE_STAINED_GLASS_PANE;
+                    default -> Material.BLACK_STAINED_GLASS_PANE;
+                };
+                put(i,new Card(frame," ","",""));
+            }
+        }
         final Map<Integer,String> actions=new HashMap<>();
         public Inventory getInventory(){return inv;}
         void put(int slot,Card card){
             var i=new ItemStack(card.icon());
             i.editMeta(m->{
-                m.displayName(color(localize(viewer,card.label())));
-                m.lore(Arrays.stream(card.detail().split("\\|")).map(s->color(localize(viewer,s))).toList());
+                boolean completed=card.icon()==Material.EMERALD;
+                int tint=completed?0x80F7A4:slot>=45?0xF5CE6B:slot<18?0x65DAFF:slot<27?0xFFDB78:0xFF9588;
+                m.displayName(Component.text(localize(viewer,card.label()),net.kyori.adventure.text.format.TextColor.color(tint))
+                    .decoration(net.kyori.adventure.text.format.TextDecoration.ITALIC,false).decorate(net.kyori.adventure.text.format.TextDecoration.BOLD));
+                if(completed)m.setEnchantmentGlintOverride(true);
+                m.addItemFlags(org.bukkit.inventory.ItemFlag.HIDE_ATTRIBUTES);
+                List<Component> lines=new ArrayList<>();
+                for(String part:card.detail().split("\\|")){
+                    if(part.isBlank())continue;
+                    var match=java.util.regex.Pattern.compile("^(\\d+)/(\\d+)").matcher(part);
+                    if(match.find())lines.add(bar(Long.parseLong(match.group(1)),Long.parseLong(match.group(2))));
+                    lines.add(color(localize(viewer,part)).decoration(net.kyori.adventure.text.format.TextDecoration.ITALIC,false));
+                }
+                if(card.action().startsWith("open "))lines.add(Component.text("➜ Clic per aprire",net.kyori.adventure.text.format.TextColor.color(0x9CEF7A)));
+                m.lore(lines);
             });
             inv.setItem(slot,i);if(!card.action().isEmpty())actions.put(slot,card.action());
         }
@@ -168,9 +213,10 @@ public abstract class Base extends JavaPlugin implements Listener {
             View v=new View(p);
             int start=page*28;
             for(int i=0;i<28&&start+i<items.size();i++)v.put(10+i%7+i/7*9,items.get(i+start));
-            for(int i=0;i<9;i++)v.put(i,new Card(i<3?Material.LIGHT_BLUE_STAINED_GLASS_PANE:i<6?Material.YELLOW_STAINED_GLASS_PANE:Material.ORANGE_STAINED_GLASS_PANE," ","",""));
+            if(lobby)v.put(48,new Card(Material.ARROW,"Menu progressi","Torna alle categorie","hub"));
             v.put(46,new Card(Material.GOLD_INGOT,"Classifica","Mostra i primi 10","top"));
-            v.put(49,new Card(Material.CHEST,"Premi • "+pending,"Clic per ritirare un premio","premi"));
+            if(lobby&&id.equals("events"))v.put(49,new Card(Material.CLOCK,"Gare Survival","Premi e classifica in Survival",""));
+            else v.put(49,new Card(Material.CHEST,"Premi • "+pending,lobby?"Ritira in modalità con /"+claimCommand+" premi":"Clic per ritirare un premio","premi"));
             v.put(52,new Card(Material.BARRIER,"Chiudi","","close"));
             if(page>0)v.put(45,new Card(Material.ARROW,"Indietro","","page "+(page-1)));
             if(start+28<items.size())v.put(53,new Card(Material.ARROW,"Avanti","","page "+(page+1)));
@@ -184,7 +230,10 @@ public abstract class Base extends JavaPlugin implements Listener {
         var a=v.actions.get(e.getRawSlot());
         if(a!=null&&e.getWhoClicked() instanceof Player p)main(()->{
             if(p.getOpenInventory().getTopInventory()!=v.inv&&!p.getOpenInventory().getTopInventory().equals(v.inv))return;
-            p.closeInventory();if(!a.equals("close"))run(p,a.split(" "));
+            p.closeInventory();
+            if(lobby&&a.equals("hub"))p.performCommand("venyxpvpquests:progressi");
+            else if(lobby&&a.startsWith("open "))p.performCommand(a.substring(5));
+            else if(!a.equals("close"))run(p,a.split(" "));
         });
     }
     public boolean onCommand(CommandSender who,Command c,String alias,String[] a){

@@ -33,6 +33,7 @@ public final class Main extends Activity {
     }
     void save()throws Exception{db.exec("UPDATE schedule SET seq=?,kind=?,start=?,finish=?,next=? WHERE id=1",seq,active,startTime,finish,nextTime);}
     void start(){
+        if(lobby)return;
         bar=Bukkit.createBossBar("Venyx",BarColor.BLUE,BarStyle.SEGMENTED_10);
         timer(20,()->work(this::pulse));
     }
@@ -107,7 +108,7 @@ public final class Main extends Activity {
         });
     }
     @Override public boolean onCommand(CommandSender who,org.bukkit.command.Command c,String alias,String[] a){
-        if(!(who instanceof Player)&&who.hasPermission("venyx.events.admin")&&a.length>0){
+        if(!lobby&&!(who instanceof Player)&&who.hasPermission("venyx.events.admin")&&a.length>0){
             String op=String.join(" ",a);
             if(a[0].equals("start")&&a.length==2&&all.contains(a[1]))work(()->begin(a[1]));
             else if(a[0].equals("stop"))work(()->end(false));else return false;
@@ -117,6 +118,7 @@ public final class Main extends Activity {
     }
     void command(Player p,String[] a){
         String u=uid(p);
+        if(lobby){work(()->survival(u,a.length>0&&a[0].equals("top")));return;}
         if(a.length>0&&a[0].equals("top")){work(()->top(u,"race."+seq));return;}
         if(a.length>0&&admin(p)){
             getLogger().info(u+" • "+String.join(" ",a));
@@ -137,8 +139,40 @@ public final class Main extends Activity {
             active.isEmpty()?(rotation.isEmpty()?"Solo manuale":Math.max(0,(nextTime-System.currentTimeMillis())/1000)+" s"):
             "Punti • "+db.get(u,"race."+seq)+"|"+(active.equals("gather")?String.join(", ",materials):"Premi per i primi tre"),"top")),0));
     }
+    void survival(String u,boolean ranking)throws Exception{
+        var file=java.nio.file.Path.of("").toAbsolutePath().resolveSibling("survival/plugins/VenyxEvents/events.sqlite");
+        if(java.nio.file.Files.isRegularFile(file)){
+            try(var c=java.sql.DriverManager.getConnection("jdbc:sqlite:"+file.toUri()+"?mode=ro");
+                var q=c.prepareStatement("SELECT seq,kind,start,finish,next FROM schedule WHERE id=1");
+                var r=q.executeQuery()){
+                if(r.next()){
+                    String k="race."+r.getLong(1);
+                    if(ranking){
+                        try(var t=c.prepareStatement("SELECT label,n FROM score JOIN names ON names.id=score.owner WHERE k=? ORDER BY n DESC LIMIT 10")){
+                            t.setString(1,k);
+                            StringBuilder result=new StringBuilder("Survival • Classifica");
+                            try(var rows=t.executeQuery()){while(rows.next())result.append("\n").append(rows.getString(1)).append(" • ").append(rows.getLong(2));}
+                            say(u,result.toString());return;
+                        }
+                    }
+                    long now=System.currentTimeMillis();
+                    String kind=r.getString(2);
+                    long seconds=((kind.isEmpty()?r.getLong(5):now<r.getLong(3)?r.getLong(3):r.getLong(4))-now)/1000;
+                    long points=0;
+                    try(var t=c.prepareStatement("SELECT n FROM score WHERE owner=? AND k=?")){
+                        t.setString(1,u);t.setString(2,k);
+                        try(var rows=t.executeQuery()){if(rows.next())points=rows.getLong(1);}
+                    }
+                    String stage=kind.isEmpty()?"Prossimo evento":now<r.getLong(3)?kind+" • inizio":kind+" • fine";
+                    show(u,List.of(new Card(Material.CLOCK,"Survival • "+stage,(seconds>0?seconds+" s":"Aggiornamento in attesa")+"|Punti gara • "+points+"|Clic per la classifica","top")),0);
+                    return;
+                }
+            }catch(java.sql.SQLException ex){getLogger().warning("Archivio eventi Survival non disponibile");}
+        }
+        show(u,List.of(new Card(Material.CLOCK,"Survival","Calendario non disponibile","")),0);
+    }
     List<String> options(Player p,String[] a){
-        if(!admin(p))return super.options(p,a);
+        if(lobby||!admin(p))return super.options(p,a);
         return a.length==1?List.of("start","stop","punto","top","premi"):a[0].equals("punto")?List.of("treasure","parkour"):all;
     }
 }

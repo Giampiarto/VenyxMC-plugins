@@ -1,5 +1,5 @@
 name: VenyxPvPQuests
-version: 1.0.0
+version: 1.1.0
 main: mc.venyx.pvpquests.Main
 api-version: '1.21'
 softdepend: [PlaceholderAPI, Vault, Essentials, PlayerPoints, CrazyCrates, BedWars1058, VenyxLevels, VenyxAchievements, VenyxCosmetics]
@@ -7,6 +7,9 @@ commands:
   missionipvp:
     aliases: [pvpquests]
     description: Venyx PvPQuests
+  progressi:
+    aliases: [bwmenu]
+    description: Apri la raccolta delle attività Venyx
 permissions:
   venyx.pvpquests.use:
     default: true

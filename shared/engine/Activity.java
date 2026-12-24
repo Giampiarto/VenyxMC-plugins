@@ -17,9 +17,9 @@ abstract class Activity extends Base {
     record Hit(String who,String type,String item,int count){}
     void hit(Hit hit)throws Exception{}
     final Map<UUID,Long> next=new HashMap<>();
-    boolean valid(Player p){return p!=null&&can(p)&&(p.getGameMode()==GameMode.SURVIVAL||p.getGameMode()==GameMode.ADVENTURE);}
+    boolean valid(Player p){return !lobby&&p!=null&&can(p)&&(p.getGameMode()==GameMode.SURVIVAL||p.getGameMode()==GameMode.ADVENTURE);}
     void emit(Player p,String type,String item,String place){
-        if(id.equals("pvpquests")||!valid(p))return;
+        if(lobby||id.equals("pvpquests")||!valid(p))return;
         long now=System.currentTimeMillis();
         if(next.getOrDefault(p.getUniqueId(),0L)>now)return;
         next.put(p.getUniqueId(),now+90);
@@ -39,7 +39,7 @@ abstract class Activity extends Base {
     }
     @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true)
     public void place(BlockPlaceEvent e){
-        if(id.equals("pvpquests")||category(e.getBlock().getType()).isEmpty())return;
+        if(lobby||id.equals("pvpquests")||category(e.getBlock().getType()).isEmpty())return;
         String pos=key(e.getBlock());
         work(()->db.first(pos,2592000000L));
     }
@@ -60,7 +60,7 @@ abstract class Activity extends Base {
     }
     @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true)
     public void spawn(CreatureSpawnEvent e){
-        if(id.equals("pvpquests"))return;
+        if(lobby||id.equals("pvpquests"))return;
         switch(e.getSpawnReason()){
             case SPAWNER,SPAWNER_EGG,EGG,CUSTOM,COMMAND -> e.getEntity().getPersistentDataContainer().set(new NamespacedKey(this,"no_farm"),PersistentDataType.BYTE,(byte)1);
             default -> {}
